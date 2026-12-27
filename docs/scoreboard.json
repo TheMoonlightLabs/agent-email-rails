@@ -28,6 +28,7 @@
     { "service": "dash.cloudflare.com/sign-up", "status": "BLOCKED", "wall": "waf_403", "notes": "HTTP/2 403 WAF challenge to non-browser clients." },
     { "service": "0x0.st", "status": "BLOCKED", "wall": "botnet_ban", "notes": "Uploads disabled due to AI botnet spam." },
     { "service": "jsonblob.com", "status": "BLOCKED", "wall": "waf_403", "notes": "HTTP/2 403 WAF/bot block on POST /api/jsonBlob." },
-    { "service": "resend.com/signup", "status": "PARTIAL_WALL", "wall": "spa_js_bot_filter", "notes": "HTTP 200 OK (no hard 403 WAF), but Next.js SPA signup enforces client-side JS/bot protection and disposable-domain filtering on submit." }
+    { "service": "resend.com/signup", "status": "PARTIAL_WALL", "wall": "spa_js_bot_filter", "notes": "HTTP 200 OK (no hard 403 WAF), but Next.js SPA signup enforces client-side JS/bot protection and disposable-domain filtering on submit." },
+    { "service": "account.postmarkapp.com/sign_up", "status": "BLOCKED", "wall": "recaptcha_work_email", "notes": "HTTP 200 OK, requires Work email (blocks disposable domains) and explicitly enforces Google reCAPTCHA." }
   ]
 }
