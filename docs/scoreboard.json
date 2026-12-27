@@ -15,7 +15,9 @@
     { "provider": "mail.tm", "status": "EMPTY", "auth": "none", "endpoint": "https://api.mail.tm/domains", "notes": "hydra:totalItems: 0 (no active public domains)." },
     { "provider": "tempmail.lol", "status": "BLOCKED", "auth": "none", "endpoint": "https://api.tempmail.lol/v2/inbox/create", "notes": "403 geo-block + captcha_required: true." },
     { "provider": "mail.gw", "status": "DOWN", "auth": "none", "endpoint": "https://api.mail.gw/domains", "notes": "URLError (unreachable)." },
-    { "provider": "1secmail", "status": "DOWN", "auth": "none", "endpoint": "https://www.1secmail.com/api/v1/", "notes": "URLError (unreachable)." }
+    { "provider": "1secmail", "status": "DOWN", "auth": "none", "endpoint": "https://www.1secmail.com/api/v1/", "notes": "URLError (unreachable)." },
+    { "provider": "developermail", "status": "DOWN", "auth": "none", "endpoint": "https://www.developermail.com/api/v1/mailbox", "notes": "DNS lookup failed (gaierror)." },
+    { "provider": "mail.cx", "status": "DOWN", "auth": "none", "endpoint": "https://api.mail.cx/api/v1/domain", "notes": "HTTP 404 page not found (deprecated/moved)." }
   ],
   "external_services": [
     { "service": "formsubmit.co", "status": "PASS", "wall": "none", "notes": "Delivered live SMTP activation link to @maildrop.cc & @guerrillamailblock.com in <5s." },
@@ -25,6 +27,7 @@
     { "service": "webhook.site", "status": "RATE_LIMITED", "wall": "ip_verification_required", "notes": "1 URL/day per IP without account." },
     { "service": "dash.cloudflare.com/sign-up", "status": "BLOCKED", "wall": "waf_403", "notes": "HTTP/2 403 WAF challenge to non-browser clients." },
     { "service": "0x0.st", "status": "BLOCKED", "wall": "botnet_ban", "notes": "Uploads disabled due to AI botnet spam." },
-    { "service": "jsonblob.com", "status": "BLOCKED", "wall": "waf_403", "notes": "HTTP/2 403 WAF/bot block on POST /api/jsonBlob." }
+    { "service": "jsonblob.com", "status": "BLOCKED", "wall": "waf_403", "notes": "HTTP/2 403 WAF/bot block on POST /api/jsonBlob." },
+    { "service": "resend.com/signup", "status": "PARTIAL_WALL", "wall": "spa_js_bot_filter", "notes": "HTTP 200 OK (no hard 403 WAF), but Next.js SPA signup enforces client-side JS/bot protection and disposable-domain filtering on submit." }
   ]
 }
