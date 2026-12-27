@@ -153,11 +153,34 @@ export async function guerrillaRead(sidToken, mailId) {
   };
 }
 
+// --- Ethereal.email Sandbox Provider (Zero-Auth SMTP/IMAP/POP3) ---
+export async function etherealCreate(requestor = "agent-email-rails") {
+  const res = await fetch("https://api.nodemailer.com/user", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ requestor, version: "0.3.1" }),
+  });
+  if (!res.ok) throw new Error(`ethereal HTTP ${res.status}`);
+  const data = await res.json();
+  return {
+    provider: "ethereal",
+    email: data.user,
+    user: data.user,
+    pass: data.pass,
+    smtp: data.smtp,
+    imap: data.imap,
+    pop3: data.pop3,
+    web: data.web,
+    note: "Catch-all SMTP/IMAP testing sandbox (does not relay to external recipients).",
+  };
+}
+
 // --- Unified Facade ---
 export async function createInbox(provider = "maildrop", mailbox = undefined) {
   if (provider === "maildrop") return maildropCreate(mailbox);
   if (provider === "guerrillamail") return guerrillaCreate();
-  throw new Error(`Unsupported provider: ${provider}. Use 'maildrop' or 'guerrillamail'.`);
+  if (provider === "ethereal") return etherealCreate(mailbox || "agent-email-rails");
+  throw new Error(`Unsupported provider: ${provider}. Use 'maildrop', 'guerrillamail', or 'ethereal'.`);
 }
 
 export async function listMessages(provider, token) {
