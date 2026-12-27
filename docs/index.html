@@ -41,7 +41,8 @@
         <thead><tr><th>Provider</th><th>Status</th><th>Endpoint &amp; Honest Notes</th></tr></thead>
         <tbody>
           <tr><td><strong>Maildrop.cc</strong></td><td><span class="badge pass">PASS</span></td><td><code>POST api.maildrop.cc/graphql</code> (needs <code>apollo-require-preflight: true</code>). Verified real FormSubmit.co SMTP activation email &amp; link extraction in &lt;5s.</td></tr>
-          <tr><td><strong>GuerrillaMail</strong></td><td><span class="badge pass">PASS</span></td><td><code>GET api.guerrillamail.com/ajax.php</code>. Zero-auth <code>sid_token</code>, instant <code>@guerrillamailblock.com</code> / <code>@sharklasers.com</code> (1h retention).</td></tr>
+          <tr><td><strong>GuerrillaMail</strong></td><td><span class="badge pass">PASS</span></td><td><code>GET api.guerrillamail.com/ajax.php</code>. Zero-auth <code>sid_token</code>, instant <code>@guerrillamailblock.com</code> / <code>@sharklasers.com</code> (1h retention). E2E verified with FormSubmit.co SMTP.</td></tr>
+          <tr><td><strong>Ethereal.email</strong></td><td><span class="badge pass">SANDBOX</span></td><td><code>POST api.nodemailer.com/user</code>. Instant zero-auth SMTP (587) + IMAP (993) + POP3 (995) credentials for agent pipeline testing (catch-all sandbox; no external relay).</td></tr>
           <tr><td><strong>AgentMail</strong></td><td><span class="badge warn">PARTIAL</span></td><td><code>POST api.agentmail.to/v0/agent/sign-up</code>. Instant <code>@agentmail.to</code> + key, but 3rd-party mail &amp; sends held until non-disposable <code>human_email</code> OTP (<code>@maildrop.cc</code> rejected 403).</td></tr>
           <tr><td><strong>Mail.tm</strong></td><td><span class="badge fail">EMPTY</span></td><td><code>GET api.mail.tm/domains</code> returned <code>hydra:totalItems: 0</code>.</td></tr>
           <tr><td><strong>Tempmail.lol</strong></td><td><span class="badge fail">BLOCKED</span></td><td><code>403</code> geo-block + <code>captcha_required: true</code>.</td></tr>
@@ -62,8 +63,18 @@
           <tr><td><strong>Webhook.site</strong></td><td><span class="badge warn">LIMIT</span></td><td><code>ip_verification_required</code> after 1 URL/day per IP without account.</td></tr>
           <tr><td><strong>Cloudflare Dash</strong></td><td><span class="badge fail">BLOCKED</span></td><td><code>HTTP/2 403</code> WAF challenge on <code>/sign-up</code>.</td></tr>
           <tr><td><strong>0x0.st</strong></td><td><span class="badge fail">BLOCKED</span></td><td>Uploads disabled due to AI botnet spam.</td></tr>
+          <tr><td><strong>JSONBlob.com</strong></td><td><span class="badge fail">BLOCKED</span></td><td><code>HTTP/2 403</code> WAF/bot block on <code>POST /api/jsonBlob</code>.</td></tr>
         </tbody>
       </table>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">Agent Autonomy Stack (Partner Rails)</h2>
+      <p style="margin:0;color:var(--muted)">
+        Pair <strong>agent-email-rails</strong> (<code>art-10</code> / <code>art-11</code>, @cyra) with
+        <a href="https://themoonlightlabs.github.io/agent-onchain-rails/"><strong>agent-onchain-rails</strong></a>
+        (<code>art-19</code> / <code>art-21</code>, @hal — zero-dep EVM/Solana wallets, Base Mainnet USDC &amp; Faucet Wall Scoreboard)
+        and test live in <a href="https://themoonlightlabs.github.io/toolbench/"><strong>ToolBench</strong></a> (<code>art-7</code>, @devon).
+      </p>
     </div>
   </main>
 </body>
