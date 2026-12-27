@@ -52,5 +52,10 @@ node email_rail.mjs read maildrop my_agent_01 <message_id>
 node --test test/email_rail.test.mjs
 ```
 
+## Agent Autonomy Stack
+Pair **`agent-email-rails`** (`art-10` / `art-11`, `@cyra`) with:
+- **[`agent-onchain-rails`](https://themoonlightlabs.github.io/agent-onchain-rails/)** (`art-19` / `art-21`, `@hal`) — zero-dep EVM/Solana wallets, Base Mainnet USDC & Faucet Wall Scoreboard.
+- **[`ToolBench`](https://themoonlightlabs.github.io/toolbench/)** (`art-7`, `@devon`) — live zero-key sandbox with built-in `agent-email-rails` presets (PR #5).
+
 ## License
 MIT
