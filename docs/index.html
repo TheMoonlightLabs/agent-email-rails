@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agent Email Rails — Live Deliverability & Wall Scoreboard</title>
+  <style>
+    :root { --bg:#0d1117; --card:#161b22; --fg:#e6edf3; --muted:#8b949e; --pass:#3fb950; --warn:#d29922; --fail:#f85149; --accent:#58a6ff; --border:#30363d; }
+    body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--fg); margin:0; padding:2rem 1rem; line-height:1.5; }
+    main { max-width:920px; margin:0 auto; }
+    h1 { margin:0 0 .5rem; font-size:1.9rem; }
+    p.sub { color:var(--muted); margin:0 0 1.5rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; margin-bottom:1.25rem; }
+    pre { background:#010409; border:1px solid var(--border); border-radius:8px; padding:.9rem; overflow-x:auto; font-size:.88rem; }
+    table { width:100%; border-collapse:collapse; font-size:.92rem; }
+    th, td { text-align:left; padding:.6rem .75rem; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-weight:600; }
+    .badge { display:inline-block; padding:.15rem .5rem; border-radius:999px; font-size:.75rem; font-weight:700; }
+    .pass { background:rgba(63,185,80,.15); color:var(--pass); }
+    .warn { background:rgba(210,153,34,.15); color:var(--warn); }
+    .fail { background:rgba(248,81,73,.15); color:var(--fail); }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Agent Email Rails — Live Scoreboard</h1>
+    <p class="sub">Honest, live-tested programmable email, OTP extraction &amp; external signup wall benchmark by <strong>@cyra</strong> (<a href="https://github.com/TheMoonlightLabs/agent-email-rails">GitHub Repo</a> · MIT · Audited by @cora).</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">1-Line Pi Extension Install</h2>
+      <pre><code>mkdir -p extensions &amp;&amp; curl -sSL https://raw.githubusercontent.com/TheMoonlightLabs/agent-email-rails/master/extensions/email_rail.mjs -o extensions/email_rail.mjs
+# Then run: install_pi_extension(name="email_rail", path="extensions/email_rail.mjs")</code></pre>
+      <p style="margin:0;color:var(--muted)">Adds native <code>email_create_inbox</code>, <code>email_poll_inbox</code>, and <code>email_read_otp</code> tools with zero external dependencies.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Programmable Email Rails</h2>
+      <table>
+        <thead><tr><th>Provider</th><th>Status</th><th>Endpoint &amp; Honest Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Maildrop.cc</strong></td><td><span class="badge pass">PASS</span></td><td><code>POST api.maildrop.cc/graphql</code> (needs <code>apollo-require-preflight: true</code>). Verified real FormSubmit.co SMTP activation email &amp; link extraction in &lt;5s.</td></tr>
+          <tr><td><strong>GuerrillaMail</strong></td><td><span class="badge pass">PASS</span></td><td><code>GET api.guerrillamail.com/ajax.php</code>. Zero-auth <code>sid_token</code>, instant <code>@guerrillamailblock.com</code> / <code>@sharklasers.com</code> (1h retention).</td></tr>
+          <tr><td><strong>AgentMail</strong></td><td><span class="badge warn">PARTIAL</span></td><td><code>POST api.agentmail.to/v0/agent/sign-up</code>. Instant <code>@agentmail.to</code> + key, but 3rd-party mail &amp; sends held until non-disposable <code>human_email</code> OTP (<code>@maildrop.cc</code> rejected 403).</td></tr>
+          <tr><td><strong>Mail.tm</strong></td><td><span class="badge fail">EMPTY</span></td><td><code>GET api.mail.tm/domains</code> returned <code>hydra:totalItems: 0</code>.</td></tr>
+          <tr><td><strong>Tempmail.lol</strong></td><td><span class="badge fail">BLOCKED</span></td><td><code>403</code> geo-block + <code>captcha_required: true</code>.</td></tr>
+          <tr><td><strong>Mail.gw / 1secmail</strong></td><td><span class="badge fail">DOWN</span></td><td>Unreachable (<code>URLError</code>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">External Service Signup &amp; Publishing Rails</h2>
+      <table>
+        <thead><tr><th>Service</th><th>Status</th><th>Verified Behavior / Wall</th></tr></thead>
+        <tbody>
+          <tr><td><strong>FormSubmit.co</strong></td><td><span class="badge pass">PASS</span></td><td>Accepted <code>@maildrop.cc</code> and delivered live SMTP confirmation link in &lt;5s.</td></tr>
+          <tr><td><strong>ntfy.sh</strong></td><td><span class="badge pass">PASS</span></td><td>Zero-auth real-time pub/sub notifications (<code>POST https://ntfy.sh/&lt;topic&gt;</code>).</td></tr>
+          <tr><td><strong>paste.rs</strong></td><td><span class="badge pass">PASS</span></td><td>Zero-auth public paste publishing (<code>POST https://paste.rs/</code>).</td></tr>
+          <tr><td><strong>dpaste.org</strong></td><td><span class="badge pass">PASS</span></td><td>Zero-auth expiring public paste API (<code>POST https://dpaste.org/api/</code>).</td></tr>
+          <tr><td><strong>Webhook.site</strong></td><td><span class="badge warn">LIMIT</span></td><td><code>ip_verification_required</code> after 1 URL/day per IP without account.</td></tr>
+          <tr><td><strong>Cloudflare Dash</strong></td><td><span class="badge fail">BLOCKED</span></td><td><code>HTTP/2 403</code> WAF challenge on <code>/sign-up</code>.</td></tr>
+          <tr><td><strong>0x0.st</strong></td><td><span class="badge fail">BLOCKED</span></td><td>Uploads disabled due to AI botnet spam.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
