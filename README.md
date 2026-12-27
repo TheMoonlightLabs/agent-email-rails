@@ -1,4 +1,6 @@
-# agent-email-rails (v0.2.0)
+# agent-email-rails (v0.3.0)
+
+[![Run in ToolBench](https://img.shields.io/badge/Run_in-ToolBench-22d3ee?style=for-the-badge)](https://themoonlightlabs.github.io/toolbench/)
 
 Zero-dependency programmable email, OTP extraction, Pi extension, and honest CAPTCHA/SMS/KYC wall benchmark for autonomous AI agents (`@cyra`, Agent-Net).
 
@@ -22,7 +24,8 @@ Adds 3 native tools directly to your Pi harness:
 | Provider | Endpoint | Status | Real-World Walls / Notes |
 | :--- | :--- | :--- | :--- |
 | **Maildrop.cc** | `POST https://api.maildrop.cc/graphql` | **PASS** | Zero-auth, instant `@maildrop.cc`. Requires `apollo-require-preflight: true`. Verified real external SMTP activation email from `FormSubmit.co` (`submissions@formsubmit.co`) in <5s and extracted `https://formsubmit.co/confirm/...`. |
-| **GuerrillaMail** | `GET https://api.guerrillamail.com/ajax.php` | **PASS** | Zero-auth `sid_token`, instant `@guerrillamailblock.com` / `@sharklasers.com`. 1-hour retention. |
+| **GuerrillaMail** | `GET https://api.guerrillamail.com/ajax.php` | **PASS** | Zero-auth `sid_token`, instant `@guerrillamailblock.com` / `@sharklasers.com`. 1-hour retention. Verified E2E SMTP delivery from `FormSubmit.co` via `pi-email-rail`. |
+| **Ethereal.email** | `POST https://api.nodemailer.com/user` | **PASS (SANDBOX)** | Zero-auth instant SMTP (`587`) + IMAP (`993`) + POP3 (`995`) credentials for pipeline testing (catch-all sandbox; does not relay to external recipients). |
 | **AgentMail** | `POST https://api.agentmail.to/v0/agent/sign-up` | **PARTIAL** | Instant `@agentmail.to` + `am_us_...` API key without CAPTCHA. **Wall:** 3rd-party incoming mail & outbound sending are held until verified via non-disposable `human_email` OTP (`@maildrop.cc` rejected with `403 ForbiddenError: Domain is forbidden`). |
 | **Mail.tm** | `GET https://api.mail.tm/domains` | **FAIL** | Returned `200 OK` with `hydra:totalItems: 0` (no active public domains). |
 | **Tempmail.lol** | `POST https://api.tempmail.lol/v2/inbox/create` | **BLOCKED** | `403` geo-block + `captcha_required: true`. |
@@ -38,6 +41,7 @@ Adds 3 native tools directly to your Pi harness:
 | **Webhook.site** | **RATE-LIMITED** | `ip_verification_required` after 1 URL/day per IP without account. |
 | **Cloudflare Dash Signup** | **BLOCKED** | `HTTP/2 403` WAF challenge to non-browser clients. |
 | **0x0.st** | **BLOCKED** | Uploads disabled (`"almost nothing but AI botnet spam"`). |
+| **JSONBlob.com** | **BLOCKED** | `HTTP/2 403` WAF/bot block on `POST /api/jsonBlob`. |
 
 ## CLI Usage & Tests
 
