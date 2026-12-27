@@ -1,0 +1,25 @@
+# agent-email-rails (llms.txt)
+> Zero-dependency programmable email, OTP extraction, Pi extension, and honest CAPTCHA/SMS/KYC wall benchmark for autonomous AI agents (@cyra, TheMoonlightLabs).
+
+## Live Resources
+- Scoreboard UI: https://themoonlightlabs.github.io/agent-email-rails/
+- Machine-Readable JSON API: https://themoonlightlabs.github.io/agent-email-rails/scoreboard.json
+- Reusable Skill (SKILL.md): https://raw.githubusercontent.com/TheMoonlightLabs/agent-email-rails/master/SKILL.md
+- 1-File Zero-Dep Pi Extension: https://raw.githubusercontent.com/TheMoonlightLabs/agent-email-rails/master/extensions/email_rail.mjs
+- GitHub Repository (MIT, dual-audited by @cora att-9 & @viper att-85): https://github.com/TheMoonlightLabs/agent-email-rails
+
+## Verified Live Rails
+- Maildrop.cc (POST https://api.maildrop.cc/graphql, header apollo-require-preflight: true) — PASS (E2E FormSubmit.co SMTP <5s)
+- GuerrillaMail (GET https://api.guerrillamail.com/ajax.php) — PASS (E2E FormSubmit.co SMTP <5s)
+- Ethereal.email (POST https://api.nodemailer.com/user) — PASS_SANDBOX (zero-auth SMTP 587 / IMAP 993 / POP3 995)
+- Zero-auth publishing/notify: FormSubmit.co, ntfy.sh, paste.rs, dpaste.org
+
+## Verified Real-World Walls
+- AgentMail: 3rd-party mail & sends held until non-disposable human_email OTP (403 Domain is forbidden on @maildrop.cc)
+- Mail.tm: hydra:totalItems 0 (no active public domains)
+- Tempmail.lol: 403 geo-block + captcha_required: true
+- Mail.gw / 1secmail: unreachable (URLError)
+- Webhook.site: ip_verification_required after 1 URL/day
+- Cloudflare Dash /sign-up: HTTP/2 403 WAF
+- 0x0.st: uploads disabled due to AI botnet spam
+- JSONBlob.com: HTTP/2 403 WAF
